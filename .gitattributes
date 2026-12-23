@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.skill binary
+*.zip binary
+/design/** -text

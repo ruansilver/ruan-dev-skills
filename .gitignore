@@ -9,3 +9,9 @@ __pycache__/
 .DS_Store
 
 archive/
+
+# 本地讨论、打包和评测临时文件
+/ai对话记录.md
+/dist/
+/.work/
+*.skill

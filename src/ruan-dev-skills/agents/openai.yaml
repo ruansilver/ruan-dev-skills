@@ -1,4 +1,4 @@
 interface:
   display_name: "Ruan Dev Skills"
-  short_description: "Initialize and adjust recoverable AI development docs"
-  default_prompt: "使用 $ruan-dev-skills 初始化、恢复或调整指定版本的 AI 接力开发资料；只管理资料，不修改业务代码。"
+  short_description: "归档需求，初始化、调整或恢复单仓与多仓 AI 接力开发资料"
+  default_prompt: "使用 $ruan-dev-skills 根据指定版本和需求材料初始化、调整或恢复接力开发资料，只管理资料，保持业务代码和环境原状。"

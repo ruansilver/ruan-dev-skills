@@ -11,13 +11,16 @@ import tempfile
 NAME = "ruan-dev-skills"
 SOURCE = Path(__file__).resolve().parents[1] / "src" / NAME
 
-# c5fbff4 中的 2.0 运行文件。仅覆盖与已知发行内容逐字节匹配的旧文件。
+# 2.0 运行文件。2783db7 与 c5fbff4 仅脚本不同。仅覆盖与已知发行内容逐字节匹配的旧文件。
 PREVIOUS = {
-    "SKILL.md": "c6f0f345ec87d5812aff4525c3c9a51158c654c2ffcf7a7f73a7c2595404444b",
-    "agents/openai.yaml": "1fe19ad3ec02d4f3098fde8b0f5607f5087aecdca1aa6c7d27081ff4817b983f",
-    "scripts/devdocs.py": "3d3f3e8f28180691fdec03720681be2fec4dd8699cbb83d4f3a7d6d3cded4425",
-    "assets/dev-protocol.md": "38e45f03a998f81e9e711f7521658034b63ace7305ed8ee331e9df72f144eadd",
-    "assets/relay-prompt.md": "27469c4d9a6abb6e7973bc7542f9fda3f238b0e3c2c35d68e043405b01f88910",
+    "SKILL.md": {"c6f0f345ec87d5812aff4525c3c9a51158c654c2ffcf7a7f73a7c2595404444b"},
+    "agents/openai.yaml": {"1fe19ad3ec02d4f3098fde8b0f5607f5087aecdca1aa6c7d27081ff4817b983f"},
+    "scripts/devdocs.py": {
+        "8d12894730d2f3be1bf6b03a0bef49ac21425101c3e3f45172d2433dd0301b85",
+        "3d3f3e8f28180691fdec03720681be2fec4dd8699cbb83d4f3a7d6d3cded4425",
+    },
+    "assets/dev-protocol.md": {"38e45f03a998f81e9e711f7521658034b63ace7305ed8ee331e9df72f144eadd"},
+    "assets/relay-prompt.md": {"27469c4d9a6abb6e7973bc7542f9fda3f238b0e3c2c35d68e043405b01f88910"},
 }
 
 
@@ -50,7 +53,7 @@ def install(parent, check):
             actual = digest(dst)
             if actual == expected:
                 continue
-            if actual != previous:
+            if actual not in previous:
                 raise ValueError(f"发现本地修改或未知版本，请先移出备份 {dst}")
         changes[name] = expected
     if not changes:
